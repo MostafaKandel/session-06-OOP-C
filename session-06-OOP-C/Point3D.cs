@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace session_06_OOP_C
 {
-    internal class Point3D: IComparable<Point3D>
+    internal class Point3D: IComparable<Point3D>,ICloneable
     {
 
 
@@ -65,6 +65,16 @@ namespace session_06_OOP_C
                 compareResult = Y.CompareTo(other?.Y);
             return compareResult;
             
+        }
+
+        public object Clone()
+        {
+            return new Point3D()
+            {
+                X = X,
+                Y = Y,
+                Z = Z
+            };
         }
 
         public static bool operator == (Point3D left, Point3D right)

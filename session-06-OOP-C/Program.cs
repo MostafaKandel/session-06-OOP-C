@@ -71,18 +71,22 @@
             //Console.WriteLine(point2.ToString());
             #endregion
             #region Q1.5
-            Point3D[] points =
-            {
-                new Point3D(5, 2, 1),
-                new Point3D(1, 5, 4),
-                new Point3D(3, 3, 3),
-                new Point3D(1, 2, 9)
-            };
+            //Point3D[] points =
+            //{
+            //    new Point3D(5, 2, 1),
+            //    new Point3D(1, 5, 4),
+            //    new Point3D(3, 3, 3),
+            //    new Point3D(1, 2, 9)
+            //};
 
-            Array.Sort(points);
-            foreach (Point3D point in points) { 
-                Console.WriteLine(point);
-            }
+            //Array.Sort(points);
+            //foreach (Point3D point in points) { 
+            //    Console.WriteLine(point);
+            //}
+
+            Point3D p1 = new Point3D(1, 1, 1);
+            Point3D p2= (Point3D)p1.Clone();
+            Console.WriteLine(p2.ToString());
             #endregion
 
         }
