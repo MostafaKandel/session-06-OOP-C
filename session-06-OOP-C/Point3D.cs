@@ -48,20 +48,16 @@ namespace session_06_OOP_C
         {
             return HashCode.Combine(X, Y, Z);
         }
-        public override bool Equals(Point3D p)
+        public override bool Equals(object obj)
         {
-            if (p is null) return false;
-            if (Object.ReferenceEquals(this, p))
-            {
-                return true;
-            }
-            if (this.GetType() != p.GetType())
-            {
-                return false;
-            }
-            return X==p.X && Y==p.Y && Z==p.Z;
+            if (obj is null) return false;
+            if (ReferenceEquals(this, obj)) return true;
+            if (obj.GetType() != this.GetType()) return false;
 
+            Point3D p = (Point3D)obj;
+            return X == p.X && Y == p.Y && Z == p.Z;
         }
+
 
         public static bool operator == (Point3D left, Point3D right)
         {
