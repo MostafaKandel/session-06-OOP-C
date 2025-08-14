@@ -9,9 +9,9 @@ namespace session_06_OOP_C
     internal class Point3D
     {
         #region Properties
-        public int X { get; set; }
-        public int Y { get; set; }
-        public int Z { get; set; }
+        public double X { get; set; }
+        public double Y { get; set; }
+        public double Z { get; set; }
         #endregion
 
         #region Constructors
@@ -24,17 +24,15 @@ namespace session_06_OOP_C
             Z = 0;
         }
 
-        public Point3D(int x, int y)
+      public Point3D(double x, double y) : this(x, y, 0) 
         {
-            X = x;
-            Y = y;
-            Z = 0; 
+            
         }
-        public Point3D(int x, int y, int z)
-        {
+        public Point3D(double x, double y, double z) { 
             X = x;
             Y = y;
             Z = z;
+        
         }
 
         #endregion
@@ -44,5 +42,8 @@ namespace session_06_OOP_C
             return $"Point Coordinates: ({X}, {Y}, {Z})";
         }
         #endregion
+   
+    
+    
     }
 }
