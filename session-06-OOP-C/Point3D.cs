@@ -8,6 +8,8 @@ namespace session_06_OOP_C
 {
     internal class Point3D
     {
+
+
         #region Properties
         public double X { get; set; }
         public double Y { get; set; }
@@ -40,6 +42,45 @@ namespace session_06_OOP_C
         public override string ToString()
         {
             return $"Point Coordinates: ({X}, {Y}, {Z})";
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(X, Y, Z);
+        }
+        public override bool Equals(Point3D p)
+        {
+            if (p is null) return false;
+            if (Object.ReferenceEquals(this, p))
+            {
+                return true;
+            }
+            if (this.GetType() != p.GetType())
+            {
+                return false;
+            }
+            return X==p.X && Y==p.Y && Z==p.Z;
+
+        }
+
+        public static bool operator == (Point3D left, Point3D right)
+        {
+            //if (left.GetHashCode() == right.GetHashCode()) return true;
+            //if(left is null || right is null) return false;
+            //return left.Equals(right);
+            if(left is null)
+            {
+                if (right is null)
+                {
+                    return true ;
+                }
+                return false;
+            }
+            return left.Equals(right);
+        }
+
+        public static bool operator !=(Point3D left, Point3D right) {
+                return !(left == right);
         }
         #endregion
    
