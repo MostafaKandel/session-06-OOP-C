@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace session_06_OOP_C
 {
-    internal class Point3D
+    internal class Point3D: IComparable<Point3D>
     {
 
 
@@ -58,6 +58,14 @@ namespace session_06_OOP_C
             return X == p.X && Y == p.Y && Z == p.Z;
         }
 
+        public int CompareTo(Point3D? other)
+        {
+            int compareResult = X.CompareTo(other?.X);
+            if(compareResult == 0)
+                compareResult = Y.CompareTo(other?.Y);
+            return compareResult;
+            
+        }
 
         public static bool operator == (Point3D left, Point3D right)
         {
@@ -78,6 +86,9 @@ namespace session_06_OOP_C
         public static bool operator !=(Point3D left, Point3D right) {
                 return !(left == right);
         }
+
+        
+        
         #endregion
    
     
