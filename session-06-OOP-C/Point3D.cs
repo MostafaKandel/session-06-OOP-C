@@ -38,5 +38,11 @@ namespace session_06_OOP_C
         }
 
         #endregion
+        #region Methods
+        public override string ToString()
+        {
+            return $"Point Coordinates: ({X}, {Y}, {Z})";
+        }
+        #endregion
     }
 }
